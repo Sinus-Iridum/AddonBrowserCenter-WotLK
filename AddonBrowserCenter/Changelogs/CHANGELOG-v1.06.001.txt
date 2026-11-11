@@ -1,0 +1,9 @@
+AddonBrowserCenter v1.06.001
+
+- Replaced the generic theme dropdown with a dedicated Addon Browser Center theme
+  picker.
+- Fixed theme choices that could become difficult or impossible to click in the
+  previous generic menu.
+- Theme picker now presents Classic and Modern families side-by-side, with clear
+  Dark/Light sections, direct-click theme choices, active markers, accent swatches,
+  screen clamping, and click-outside closing.

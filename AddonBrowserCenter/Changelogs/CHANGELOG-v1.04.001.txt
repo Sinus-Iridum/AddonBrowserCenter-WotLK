@@ -1,0 +1,8 @@
+AddonBrowserCenter v1.04.001
+
+- Fixed Advanced-mode addon-list columns overflowing into the right-side inspector
+  after the list pane shrinks.
+- Added persistent Explorer-style column visibility preferences for State, Addon,
+  Author, Version, Folder, First Seen, and Status.
+- Improved Advanced inspector clipping so detail text stays above its bottom action
+  buttons.

@@ -1,0 +1,6 @@
+AddonBrowserCenter v1.10.000
+
+- Added Organization 2.0: natural sorting, Expand/Collapse All, folder
+  search/sort/bulk actions, Save as Profile and X-Category folder import.
+- Fixed resize performance by doing geometry-only work while dragging and one
+  consolidated refresh after release.

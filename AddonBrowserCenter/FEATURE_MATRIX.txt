@@ -1,0 +1,203 @@
+Addon Browser Center
+Feature Matrix Snapshot - 1.16.000
+
+Legend:
+[YES] implemented
+[NEXT] planned near-term
+[LATER] planned advanced milestone
+[OPT] optional integration/tooling
+
+CORE / INDEPENDENCE
+[YES] Standalone top-level GUI
+[YES] No required Ace3 / LibStub / SharedMedia / third-party framework
+[YES] No Blizzard Interface Options registration
+[YES] Interface 30300 target
+[YES] Basic / Advanced switch on one backend
+[YES] Persistent size, position, mode and theme
+[YES] Recycled addon row pool + custom scrollbar
+[YES] No permanent background OnUpdate loop
+[YES] /abc + /addonbrowsercenter
+[YES] ESC/Game Menu launcher
+[YES] Game Menu Launcher 2.0 placement controls: Inside / Above / Below / Left / Right, labels and fine offsets
+
+SELECTION / STATE
+[YES] Windows-style click / Ctrl / Shift / Ctrl+Shift selection
+[YES] Right-click actions for multi-selection
+[YES] Pending change model with Revert / Apply / Apply + Reload
+[YES] User-facing terminology avoids the ambiguous word "Stage"
+[YES] Enable All / Disable All
+[YES] Addon Browser Center self-protection
+[YES] User-protected addons
+[YES] Dependency warning before disabling an addon still needed by enabled addons
+
+SEARCH / FILTER / SORT / GROUP
+[YES] Search title / addon folder / author / notes / version / metadata
+[YES] Search virtual folder names
+[YES] Left-click dropdown for Filter
+[YES] Left-click dropdown for Sort
+[YES] Left-click dropdown for Group
+[YES] Right-click cycles Filter / Sort / Group
+[YES] Filter All / Enabled / Disabled / Loaded / LoD / Protected / Problems
+[YES] Dedicated Folders dropdown: All / No Folder / individual virtual folders
+[YES] Sort Title / Addon Folder / Author / Version / Status / Enabled / Loaded / LoD / Memory / CPU
+[YES] Sort Virtual Folder
+[YES] Sort First Seen by Addon Browser Center
+[YES] Sort ascending/descending; First Seen exposes Oldest/Newest wording
+[YES] Group by metadata X-Category / Author / Virtual Folder
+[YES] Collapse/expand a group
+[YES] Clickable Explorer-style headers: State / Addon / Author / Version / Folder / First Seen / Memory / CPU / Status
+[YES] Right-click header column chooser with persistent per-column visibility
+[YES] Any column may be hidden; at least one remains enabled
+[YES] Responsive columns measure the actual list pane and never draw into the Advanced inspector
+[YES] Temporarily auto-hide enabled low-priority columns when the current width cannot fit them
+[YES] Natural-number alphabetical sorting
+[YES] Explicit Expand All / Collapse All
+[YES] Multi-filter combinations with Match All / Match Any and schema-13 migration
+[YES] Active combined filters can be individually toggled off; filter menu stays open while editing
+[LATER] Rich custom category rules in addition to virtual folders
+
+FIRST-SEEN HISTORY
+[YES] Saved history of addon folders seen by Addon Browser Center
+[YES] First-seen timestamp beginning with 1.03.000
+[YES] Remember known addons that are currently absent
+[YES] Baseline flag for addons already installed at first 1.03.000 scan
+[YES] First-seen data in inspector/tooltips/diagnostics
+[LATER] Dedicated First-Seen history view with removed/reappeared history
+NOTE: WoW does not expose real filesystem installation timestamps. "First Seen" is Addon Browser Center history, not
+an asserted install date.
+
+DEPENDENCIES
+[YES] Required dependency discovery
+[YES] Recursive dependency enabling
+[YES] Missing dependency detection
+[YES] Cycle guard while enabling
+[YES] Direct reverse dependency lookup
+[YES] Advanced Dependency Inspector
+[YES] Recursive required-dependency tree
+[YES] Optional dependency presentation when the client exposes it
+[YES] Select recursive requirements / recursive dependents
+[YES] Rich expandable dependency-tree widgets with scrolling and expand/collapse
+[YES] Stronger dependent-disable policies (Warn / Include / Block) and recursive batch explanations
+[YES] Advanced Load Metadata inspector for LoadOnDemand / LoadWith / LoadManagers / X-LoadOn-* metadata
+
+VIRTUAL FOLDERS
+[YES] Global virtual folder database
+[YES] Create / rename / delete folder
+[YES] Add/remove current multi-selection
+[YES] Preserve names of missing/removed addons in folders
+[YES] Search/filter/group/sort by folder
+[YES] Add-to-folder workflow for current multi-selection
+[YES] Folder bulk enable/disable and Save as Profile actions
+[LATER] Folder nesting if it proves useful and remains simple
+
+PROFILES / SETS
+[YES] Advanced Import tab after Profiles; hidden in Basic mode
+[YES] Shared profile backend
+[YES] Account profiles
+[YES] Character profiles
+[YES] Save current pending selection
+[YES] Rename / delete
+[YES] Replace current selection with profile
+[YES] Add profile addons to current selection
+[YES] Disable profile addons
+[YES] Dependency-aware profile enabling
+[YES] Confirmation for delete / overwrite
+[YES] Duplicate profile
+[YES] Compare current pending selection vs profile
+[YES] Copy profile between Account and Character scopes
+[NEXT] ACP-style Default / Class / Set 1-10 presentation in Basic mode
+[LATER] Import/export
+[YES] Migration assistant framework with read-only ACP_Data.AddonSet importer, preview/select, scope selection, conflict policy, optional protected-addon import, and history
+[NEXT] Additional migration adapters for rMCP / AddonProfiles / Simple Addon Manager where source SavedVariables can be verified
+[LATER] Nested profiles and character/zone/instance automatic rules
+
+PERFORMANCE / DIAGNOSTICS
+[YES] Manual memory refresh
+[YES] Sort by memory
+[YES] Total measured addon memory
+[YES] Diagnostics summary
+[YES] First-seen-history diagnostics
+[YES] Confirmed Reset First-Seen Dates
+[YES] Confirmed full database reset
+[YES] Detect old CPU profiling API / scriptProfile state
+[YES] Dedicated Advanced Performance tab
+[YES] Loaded-addon memory table with Memory % and sortable headers
+[YES] Explicit opt-in CPU profiling enable/disable confirmation + reload
+[YES] CPU ms/s local sampling + relative CPU %
+[YES] Local Reset CPU Sample without globally resetting another profiler
+[YES] Optional 2-second live refresh only while Performance is visible
+[YES] Optional Memory / CPU columns in the main Addons list
+[NEXT] Memory/CPU history graphing only if it can remain lightweight
+[YES] Guided persistent addon fault finder inspired by Simple Addon Manager; internal narrowing is hidden behind a plain-language wizard
+[YES] Fault-finder sources: all enabled / current selection / current search-view / selected folder / selected profile
+[YES] Fault-finder original-state snapshot, protected-addon exclusion, reload recovery, Yes/No narrowing and restore
+[YES] Keep isolated suspect disabled while restoring the rest of the original setup
+[YES] Recent troubleshooting session summaries
+[OPT] BugGrabber/BugSack integration when installed
+
+THEMES
+[YES] 10 themes total
+[YES] Classic: Obsidian / Emerald / Amethyst dark; Parchment / Silver light
+[YES] Modern: Midnight / Graphite / Neon dark; Cloud / Mint light
+[YES] Central theme tokens
+[YES] Organized direct theme dropdown grouped Classic/Modern + Dark/Light
+[YES] Reworked all four light themes for stronger contrast and panel separation
+[NEXT] Dedicated theme/settings page and deeper visual polish
+
+INTEGRATION / ABOUT
+[YES] Optional Titan Panel launcher using Interface\Icons\INV_Gizmo_02
+[YES] Titan remains optional; Addon Browser Center has no required external libraries
+[YES] Advanced About tab after Diagnostics with version/client/maintainer/commands/reference information
+
+REFERENCE SOURCES STUDIED
+- ACP 3.3.0
+- rMCP 2.7.0.189
+- Simple Addon Manager
+- AddonProfiles
+- AddonLoader 3.3.5
+- AddonUsage
+- BugSack + legacy BugGrabber
+- Unified Profile Manager
+- ElvUI 6.09 / Skinner
+
+Addon Browser Center is independently written and does not require or bundle those projects.
+
+EXPLORER / HISTORY / EXPORT - CURRENT
+[YES] Persistent column order and custom widths
+[YES] Column presets: Classic / Compact / Metadata / Relationships / Performance / History
+[YES] Optional metadata, dependency, protection and presence-history columns
+[YES] Profiles 2.0 search/sort/notes/dependency preference/saved-last-used metadata
+[YES] History/Presence 2.0 with Last Seen, observed version changes, session counts, missing/returned events
+[YES] Filters: New This Session / Updated This Session / Returned This Session / Updated in Last 30 Days
+[YES] Private Addon Browser Center tooltip instance isolated from global GameTooltip hooks
+[YES] Resize drag performs geometry-only work with one consolidated refresh after release
+[YES] Folder Date Export: Raw Data / Windows PowerShell CreationTime / Linux Shell mtime
+
+MODULE SYSTEM / 1.15.000
+[YES] Three module states: Loaded / Disabled / Unloaded
+[YES] Loaded <-> Disabled changes immediately
+[YES] Any transition to/from Unloaded is reload-gated
+[YES] Unloaded tabs remain visible and greyed instead of disappearing
+[YES] Unloaded/Disabled tab status tooltips use ABC private tooltip isolation
+[YES] Dedicated Advanced -> Modules manager with per-module state controls
+[YES] Recommended Defaults and Set All Loaded presets
+[YES] Existing v1.14 upgrades preserve all prior tabs as Loaded
+[YES] Fresh-install lighter defaults for rare/heavy modules
+[YES] RefreshAll skips inactive modules
+[YES] Load Metadata registry scan skipped unless its module is Loaded
+[YES] Folder Date Export remains Core when Diagnostics is inactive
+[YES] Troubleshooting active-session guard prevents unsafe unload/disable
+[YES] /abc modules direct command
+
+SETTINGS / STARTUP / LAUNCHER - 1.16.000
+[YES] Dedicated Advanced -> Settings Core tab before Modules
+[YES] Independent Basic and Advanced last-tab memory
+[YES] Per-mode startup target: Last selected tab or specific tab
+[YES] Unloaded startup target falls back to Addons; Disabled target opens its gate
+[YES] Basic Sets / Profiles tab dynamically contains its full text
+[YES] Advanced tab strip remains contained at minimum supported width
+[YES] ESC launcher Inside / Above / Below / Left / Right placement
+[YES] Side launcher labels ABC / Addon Browser / Addon Browser Center
+[YES] Launcher on/off, X/Y fine offsets and Reset Launcher
+[YES] Settings shortcuts for theme, filter match, dependent-disable policy and maintenance
+[YES] /abc settings direct command

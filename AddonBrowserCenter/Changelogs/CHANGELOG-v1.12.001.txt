@@ -1,0 +1,4 @@
+AddonBrowserCenter v1.12.001
+
+- Added Windows date export from Addon Browser Center observed history with preview,
+  exact-folder matching and CSV backup safeguards.

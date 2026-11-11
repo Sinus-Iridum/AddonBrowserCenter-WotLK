@@ -1,0 +1,7 @@
+AddonBrowserCenter v1.05.000
+
+- Added a dedicated Advanced Performance tab for loaded-addon memory and CPU
+  comparison.
+- Added sortable Performance columns for Addon, Memory, Memory %, CPU ms/s, and CPU %.
+- Added explicit CPU profiling enable/disable controls using WoW's scriptProfile CVar;
+  both directions require confirmation and reload the UI.

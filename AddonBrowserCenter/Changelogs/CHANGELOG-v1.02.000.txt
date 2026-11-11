@@ -1,0 +1,6 @@
+AddonBrowserCenter v1.02.000
+
+- Added Windows-style multi-selection: click, Ctrl-click, Shift-click,
+  Ctrl+Shift-click.
+- Added bulk enable/disable and Protect/Unprotect actions for selections.
+- Added clearer state/status information and dependency-disable warnings.

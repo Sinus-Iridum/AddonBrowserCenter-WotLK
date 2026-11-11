@@ -1,0 +1,7 @@
+AddonBrowserCenter v1.03.000
+
+- Removed "Stage" terminology from the user-facing interface; actions now create
+  clearly named.
+- Added SavedVariables-based addon presence history beginning with 1.03.000.
+- Added First Seen by Addon Browser Center sorting with Oldest first / Newest first
+  order.

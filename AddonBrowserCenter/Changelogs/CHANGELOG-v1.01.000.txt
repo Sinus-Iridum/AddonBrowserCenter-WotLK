@@ -1,0 +1,5 @@
+AddonBrowserCenter v1.01.000
+
+- Added /abc short command while keeping /addonbrowsercenter.
+- Added standalone ESC/Game Menu launcher.
+- Added internal Game Menu offset storage groundwork.

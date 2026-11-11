@@ -1,0 +1,239 @@
+Addon Browser Center - Changelog
+
+1.16.000
+--------
+- Added Settings 1.0 as a new Core Advanced tab immediately before Modules.
+- Added independent Basic/Advanced last-tab memory. Each mode remembers where you were without overwriting the other mode.
+- Added per-mode startup targets: Last selected tab or a specific tab. Basic can target Addons or Sets / Profiles; Advanced can target any Advanced/Core/module tab.
+- Startup targets that belong to an Unloaded module safely fall back to Addons; Disabled module targets still open their disabled-state gate.
+- Fixed Basic mode Sets / Profiles tab text escaping its button by dynamically sizing the Basic tab while keeping Advanced tabs compact and contained.
+- Added Game Menu Launcher 2.0 placement choices: Inside Menu, Above Menu, Below Menu, Left Side, or Right Side.
+- Inside/Above/Below use the full Addon Browser Center label with a smaller contained font; Left/Right use compact side-tab labeling by default.
+- Added side-label choices ABC / Addon Browser / Addon Browser Center plus X/Y fine offsets, launcher on/off, and Reset Launcher.
+- Moving the launcher outside the ESC menu restores the normal Logout anchor and removes ABC's extra menu-height allocation.
+- Settings also centralizes theme selection, Filter Match All/Any, dependent-disable policy, Reset Window, Reset Columns, Clear Filters, Reset Presence History, and a shortcut to Modules.
+- Added /abc settings.
+- Schema 16 adds Settings/startup/tab-memory/launcher preferences while preserving all v1.15 module states and existing addon data.
+- Version/build metadata updated to 1.16.000.
+
+1.15.000
+--------
+- Added Modules 1.0 with three persistent states: Loaded, Disabled, and Unloaded.
+- Loaded modules are active normally. Disabled modules stop module refresh/polling/work but can be re-enabled immediately. Unloaded modules are not initialized for the session and require /reload to cross into or out of the Unloaded state.
+- Unloaded tabs never disappear: they remain visible, greyed out, and show a private tooltip explaining that the module must be re-enabled and the UI reloaded. Clicking an unavailable tab opens a status panel instead of silently doing nothing.
+- Added Advanced -> Modules with per-module state controls, current-session vs reload-pending status, Recommended Defaults, Set All Loaded, reload shortcut, and module weight descriptions.
+- Fresh installs use lighter recommended defaults: Profiles/Folders/Dependencies Loaded; Load Metadata/Diagnostics Disabled; Import/Performance/Troubleshooting Unloaded. Existing v1.14 upgrades preserve every previously available tab as Loaded until the user chooses otherwise.
+- RefreshAll and resize-settle refreshes now update only modules that are Loaded in the current session.
+- Load Metadata registry scanning is skipped unless the Load Metadata module is actually Loaded.
+- Automatic UpdateAddOnMemoryUsage sampling is skipped when Performance and Diagnostics are inactive and the Explorer Memory column is hidden; explicit memory refresh still works.
+- Performance live polling is stopped immediately when the Performance module becomes Disabled.
+- Troubleshooting cannot be Disabled/Unloaded while an active troubleshooting session is in progress.
+- Troubleshooting also refuses to start a reload-based test while a non-Loaded module state is pending, preventing the test from hiding itself after reload.
+- Folder Date Export remains a Core utility and is directly accessible from Modules even when Diagnostics is Disabled or Unloaded.
+- Added /abc modules to open the module manager directly.
+- Fixed a latent v1.14 dependency-tree hover regression: private-tooltip helper methods were referenced by dependency rows but were not defined.
+- Tightened the Advanced tab widths so the new Modules tab remains contained at the minimum supported window width.
+- Schema 15 adds module-state preferences while preserving profiles, folders, presence history, filters, columns, protection, theme, window state, dependency policy, and all feature data.
+- Version/build metadata updated to 1.15.000.
+
+1.14.000
+--------
+- Added Dependencies 2.0 with an expandable, scrollable relationship tree for Required Dependencies, Optional Dependencies, and recursively Required By addons.
+- Dependency tree rows show installed/missing state plus enabled/loaded state; nested required and reverse-dependency branches can be expanded/collapsed individually or with Expand All / Collapse All.
+- Right-click an installed dependency-tree row to inspect that addon directly; leaf rows can also be opened with left-click.
+- Added persistent Dependent Disable Policy choices: Warn + Ask (safe default), Include Dependents, or Block.
+- Disable impact analysis is recursive and reports direct vs indirect enabled dependents before a potentially breaking disable.
+- Include Dependents automatically adds recursive enabled dependents to the pending disable batch, but blocks if a protected dependent would be broken.
+- Block policy refuses the disable while enabled dependents would be left behind.
+- Multi-selection disables, folder disables, and Disable Profile Addons now use the same dependency policy.
+- Disable All now keeps required dependencies of protected addons enabled.
+- Fixed Filter Combinations 2.0 so clicking an already-active filter removes only that filter instead of forcing Clear All Filters.
+- Filter menu now stays open and refreshes its checkmarks while toggling filters or Match All / Match Any, making multi-filter editing much faster.
+- Schema 14 adds only the dependent-disable policy preference; existing profiles, folders, presence history, filters, columns, protection, themes, and window state are preserved.
+- Version/build metadata updated to 1.14.000.
+
+1.13.001
+--------
+- Fixed a startup-blocking Profiles 2.0 sort comparator bug introduced in v1.13.000. Ascending profile sorting could report both A < B and B < A, violating Lua table.sort ordering rules and causing WotLK 3.3.5a to pass a nil entry into the comparator.
+- Fixed the same invalid ascending comparator pattern in Folders 2.0 before it could trigger an equivalent crash.
+- Profile listing now safely ignores malformed/non-table legacy SavedVariables entries instead of allowing them to break the Profiles page or addon startup. The malformed source entry is left untouched rather than deleted.
+- No schema change; schema remains 13.
+- Version/build metadata updated to 1.13.001.
+
+1.13.000
+--------
+- Added Filter Combinations 2.0 to the main Addons explorer. Multiple state/history filters can now be active at the same time.
+- Added Match All and Match Any modes. Match All requires every selected filter; Match Any accepts any selected filter.
+- Left-click Filter opens the checkable multi-filter menu; Right-click keeps the familiar single-filter cycling behavior.
+- Added Clear All Filters and compact toolbar labels showing active filter count and match mode.
+- Combined filters work with the independent virtual-folder selector, search, grouping, Explorer columns, and history filters.
+- Schema 13 migrates the previous single selected filter into a one-item filter stack without discarding existing column order/widths, profiles, folders, history, protection, or UI settings.
+- Restored/preserved the established v1.12.004 baseline: Profiles/Organization 2.0, Load Metadata, Explorer Columns 2.0, private tooltip isolation, resize performance fix, History/Presence 2.0, and three-mode Folder Date Export.
+- Version/build metadata updated to 1.13.000.
+
+1.12.004
+--------
+- Expanded Folder Date Export to Raw Data, Windows PowerShell, and Linux Shell output modes.
+- Raw Data is platform-neutral. Windows mode sets CreationTime; Linux mode sets directory mtime for sorting by Modified.
+- Executable modes remain preview-first and write backups before applying timestamp changes.
+
+1.12.003
+--------
+- Moved Folder Date Export generation into Core.lua so it no longer depends on a secondary exporter module loading.
+
+1.12.002
+--------
+- Fixed the WotLK multiline export viewer so generated text is visible and copyable.
+
+1.12.001
+--------
+- Added Windows date export from Addon Browser Center observed history with preview, exact-folder matching and CSV backup safeguards.
+
+1.12.000
+--------
+- Added History / Presence Tracking 2.0: First/Last Seen, session counts, observed version changes, missing/returned tracking, session flags, history filters/sorts/columns, History Explorer preset and compact diagnostics.
+- Reset First-Seen Dates became Reset Presence History while retaining all non-history configuration.
+
+1.11.001
+--------
+- Isolated Addon Browser Center informational tooltips from the global GameTooltip instance to prevent other addons such as Questie from appending unrelated content.
+
+1.11.000
+--------
+- Added Explorer / Columns 2.0: persistent order and widths, right-click move/resize/hide controls, layout presets, and metadata/relationship/protection columns.
+
+1.10.000
+--------
+- Added Organization 2.0: natural sorting, Expand/Collapse All, folder search/sort/bulk actions, Save as Profile and X-Category folder import.
+- Fixed resize performance by doing geometry-only work while dragging and one consolidated refresh after release.
+
+1.09.000
+--------
+- Added Profiles 2.0 with search/sort, notes, dependency preference, saved/last-used metadata and full Advanced tab names.
+- Replaced old-client-problematic scroll templates in metadata details with custom scrolling.
+
+1.08.001
+--------
+- Added safe Load Metadata startup fallback so a missing/degraded inspector module cannot stop Addon Browser Center from loading.
+
+1.08.000
+--------
+- Added Advanced Load Metadata inspector for LoadOnDemand, LoadWith, LoadManagers and X-LoadOn metadata.
+
+1.07.000
+--------
+- Added Advanced -> Import immediately after Profiles.
+- Added the first migration importer: ACP 3.3.x saved addon sets from ACP_Data.AddonSet.
+- Import page previews every persisted ACP numeric/class/custom set with addon counts and currently missing addon counts before anything is written.
+- Import selected sets into either Account or Character Addon Browser Center profiles.
+- Added conflict policies: Keep Both (safe default), Skip Existing, or Replace Existing with confirmation.
+- Imported profiles preserve addon internal names even when an addon is currently missing, and record ACP provenance/import time in the profile.
+- Optional ACP protected-addon choices can be copied into Addon Browser Center protection.
+- If ACP is installed but ACP_Data is unavailable, Addon Browser Center explains the WoW SavedVariables limitation and offers Enable ACP + Reload to prepare the import.
+- Import history stores recent source, destination scope, counts and conflict policy. Source data is read-only and never modified.
+- ACP's runtime Default set is explicitly not presented as importable because ACP does not persist it in ACP_Data; persisted numeric/class/custom sets are supported.
+- SavedVariables schema advanced non-destructively to 7 for import preferences and migration history.
+- Version/build metadata updated to 1.07.000.
+
+1.06.001
+--------
+- Replaced the generic theme dropdown with a dedicated Addon Browser Center theme picker.
+- Theme picker now presents Classic and Modern families side-by-side, with clear Dark/Light sections, direct-click theme choices, active markers, accent swatches, screen clamping, and click-outside closing.
+- Fixed theme choices that could become difficult or impossible to click in the previous generic menu.
+- Redesigned Advanced Troubleshooting into a guided wizard with plain-language steps instead of exposing the binary-isolation mechanism.
+- Troubleshooting now explains what will happen before starting, shows eligible addon counts, uses explicit YES - Problem happened / NO - Problem disappeared decisions, keeps Restore Original Setup visible during active testing, and provides clearer round/result guidance.
+- Renamed Repeat This Test to Reload & Test Again and clarified final suspect/restore actions.
+- Preserved the existing troubleshooting backend, saved-state recovery, protected-addon exclusions, reload persistence, history, and all v1.06.000 functionality.
+- Version/build metadata updated to 1.06.001.
+
+1.06.000
+--------
+- Added Advanced Troubleshooting with a persistent binary addon fault-isolation wizard.
+- Troubleshooting snapshots the original addon enabled state, excludes protected addons, tests roughly half of the remaining candidates per round, survives /reload, and asks whether the problem still occurs.
+- Added troubleshooting candidate sources: All Enabled, Current Selection, Current Search/View, Selected Folder, and Selected Profile.
+- Added Restore Original and Keep Suspect Disabled finish paths plus recent troubleshooting session summaries.
+- Added Troubleshoot Selection to the addon multi-select context menu.
+- Added optional Titan Panel integration with the INV_Gizmo_02 icon; Titan remains an OptionalDep and is never required by Addon Browser Center.
+- Theme control is now a direct organized dropdown grouped by Classic/Modern and Dark/Light instead of cycling one theme at a time.
+- Reworked all four light themes (Classic Parchment, Classic Silver, Modern Cloud, Modern Mint) for stronger contrast and less washed-out full-window tinting.
+- Added an Advanced About tab after Diagnostics with version, target client, maintainer, commands, standalone policy, optional Titan status, and reference-project credits.
+- Advanced tab order remains Folders before Dependencies and now includes Troubleshoot before Diagnostics and About after Diagnostics.
+- SavedVariables schema advanced non-destructively to 6 for persistent troubleshooting state/history.
+- Version/build metadata updated to 1.06.000.
+
+1.05.000
+--------
+- Added a dedicated Advanced Performance tab for loaded-addon memory and CPU comparison.
+- Added sortable Performance columns for Addon, Memory, Memory %, CPU ms/s, and CPU %.
+- Added explicit CPU profiling enable/disable controls using WoW's scriptProfile CVar; both directions require confirmation and reload the UI.
+- Added a clear warning that CPU profiling adds overhead and should only be enabled while troubleshooting.
+- Added local CPU sampling: Reset CPU Sample starts a new Addon Browser Center baseline without globally resetting other profilers.
+- Added optional Live refresh at a 2-second interval. The OnUpdate handler exists only while Live is enabled and the Performance tab is visible.
+- Added optional Memory and CPU columns to the main Explorer-style Addons list and added CPU as a sort key.
+- Diagnostics now reports the active CPU sample rate/duration when profiling is enabled.
+- SavedVariables schema advanced non-destructively to 5 for Performance sort preferences and optional Memory/CPU column preferences.
+- Version/build metadata updated to 1.05.000.
+
+1.04.001
+--------
+- Fixed Advanced-mode addon-list columns overflowing into the right-side inspector after the list pane shrinks.
+- Column layout now measures the actual addon-list pane and recalculates when the pane/header changes size.
+- Added persistent Explorer-style column visibility preferences for State, Addon, Author, Version, Folder, First Seen, and Status.
+- Right-click any addon-list column header to choose which columns are visible; Show All Columns restores the full set.
+- Any column can be hidden, including State and Status; at least one column must remain enabled.
+- User-enabled columns that cannot fit at the current window width are temporarily auto-hidden without changing the saved preference.
+- Improved Advanced inspector clipping so detail text stays above its bottom action buttons.
+- SavedVariables schema advanced non-destructively to 4 for column preferences.
+- Version/build metadata updated to 1.04.001.
+
+1.04.000
+--------
+- Added Windows-Explorer-style clickable addon-list column headers. Clicking a column sorts by it; clicking again reverses the order.
+- Added responsive list columns for Addon, Author, Version, Virtual Folder, First Seen, and Status, while keeping State at the left.
+- Added Version and Status sort keys.
+- Moved virtual-folder selection out of the general Filter menu into its own Folders dropdown after Group.
+- Folder selection now combines cleanly with state/problem filters instead of replacing them.
+- Reordered Advanced tabs so Folders appears before Dependencies.
+- Replaced confusing user-facing presence wording with explicit First Seen / initial scan wording.
+- Added Diagnostics actions to reset First-Seen dates or reset the entire Addon Browser Center database, both with confirmation.
+- Added profile Duplicate and Copy Scope actions plus live comparison counts against the current pending selection.
+- Added non-destructive migration of v1.03 folder filters into the new independent folder selector; SavedVariables schema advanced to 3.
+- Added ACP/other addon-manager profile migration to the roadmap; no external profile data is imported automatically yet.
+- Version/build metadata updated to 1.04.000.
+
+1.03.000
+--------
+- Filter, Sort, and Group now open direct-choice dropdown menus on left-click.
+- Right-clicking Filter, Sort, or Group cycles to the next choice.
+- Sort direction moved into the Sort dropdown instead of consuming right-click.
+- Removed "Stage" terminology from the user-facing interface; actions now create clearly named
+  pending changes that are reviewed before Apply / Apply + Reload.
+- Added SavedVariables-based addon presence history beginning with 1.03.000.
+- Added First Seen by Addon Browser Center sorting with Oldest first / Newest first order.
+- Added tracking of addons previously known to Addon Browser Center but currently absent.
+- Added Advanced Dependency Inspector with recursive required-dependency tree, optional dependencies,
+  missing dependencies, direct reverse dependencies, and selection helpers.
+- Added Advanced virtual Folders: create, rename, delete, add/remove current multi-selection.
+- Added virtual-folder search, filtering, grouping, and sorting.
+- Added virtual-folder and first-seen information to tooltips, inspector, and diagnostics.
+- Added Dependency Inspector and Manage Folders actions to the addon right-click menu.
+- SavedVariables schema advanced to 2 through a non-destructive default merge.
+- Version/build metadata updated to 1.03.000.
+
+1.02.000
+--------
+- Added Windows-style multi-selection: click, Ctrl-click, Shift-click, Ctrl+Shift-click.
+- Added bulk enable/disable and Protect/Unprotect actions for selections.
+- Added clearer state/status information and dependency-disable warnings.
+- Added Loaded and Protected filtering and additional sort modes.
+- Improved counters, confirmations, profile safety, and list polish.
+
+1.01.000
+--------
+- Added /abc short command while keeping /addonbrowsercenter.
+- Added standalone ESC/Game Menu launcher.
+- Added internal Game Menu offset storage groundwork.
+
+1.00.000
+--------
+- Initial standalone foundation for WotLK 3.3.5a.

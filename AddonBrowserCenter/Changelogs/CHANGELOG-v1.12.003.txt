@@ -1,0 +1,4 @@
+AddonBrowserCenter v1.12.003
+
+- Moved Folder Date Export generation into Core.lua so it no longer depends on a
+  secondary exporter module loading.

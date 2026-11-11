@@ -1,0 +1,3 @@
+AddonBrowserCenter v1.12.002
+
+- Fixed the WotLK multiline export viewer so generated text is visible and copyable.

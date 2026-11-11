@@ -1,0 +1,7 @@
+AddonBrowserCenter v1.13.001
+
+- Fixed the same invalid ascending comparator pattern in Folders 2.0 before it could
+  trigger an equivalent crash.
+- Profile listing now safely ignores malformed/non-table legacy SavedVariables entries
+  instead of allowing them to break the Profiles page or addon startup.
+- No schema change; schema remains 13.

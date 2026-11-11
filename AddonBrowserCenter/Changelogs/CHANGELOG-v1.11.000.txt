@@ -1,0 +1,5 @@
+AddonBrowserCenter v1.11.000
+
+- Added Explorer / Columns 2.0: persistent order and widths, right-click
+  move/resize/hide controls, layout presets, and metadata/relationship/protection
+  columns.

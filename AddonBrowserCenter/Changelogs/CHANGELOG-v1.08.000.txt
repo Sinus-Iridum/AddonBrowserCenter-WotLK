@@ -1,0 +1,4 @@
+AddonBrowserCenter v1.08.000
+
+- Added Advanced Load Metadata inspector for LoadOnDemand, LoadWith, LoadManagers and
+  X-LoadOn metadata.

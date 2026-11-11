@@ -1,0 +1,210 @@
+Addon Browser Center 1.16.000 - In-game QA checklist
+
+SETTINGS 1.0 / LAUNCHER 2.0 - 1.16.000
+- Basic mode: Sets / Profiles text must remain fully inside its tab at minimum window width. Switch to Advanced and confirm the full tab strip including Settings and Modules stays inside the frame.
+- Select Sets / Profiles in Basic, switch to Advanced and select Settings, then switch modes repeatedly: each mode should return to its own remembered tab.
+- Settings -> Basic/Advanced startup: test Last selected tab and multiple specific targets. Closing/reopening through X, /abc, Titan and Game Menu should obey the configured target.
+- Specific startup target must not overwrite the remembered tab. Return startup to Last selected and verify the older remembered tab returns.
+- Configure an Unloaded module (for example Performance) as Advanced startup: reopening should fall back to Addons. Configure a Disabled module (for example Load Metadata) and verify its disabled gate opens.
+- ESC launcher Inside: full Addon Browser Center text must fit comfortably, only one 25px menu-height expansion occurs, and Logout remains below ABC.
+- ESC launcher Above / Below: full label appears outside the menu without widening the Blizzard menu.
+- ESC launcher Left / Right: ABC side label is compact by default; test Addon Browser and full label overrides.
+- Move between Inside and external placements while ESC menu is visible: menu height and Logout anchor must restore correctly with no accumulating offset.
+- Test Launcher Off/On, X/Y fine offset buttons, and Reset Launcher.
+- With ACP installed, verify Inside still anchors after ACP's AddOns button and external placements do not disturb ACP's button.
+- Theme, Filter Match mode and dependent-disable policy controls in Settings should update immediately.
+- Reset Window / Reset Columns / Clear Filters work; Reset Presence History still asks for confirmation and preserves profiles/folders/modules/settings.
+- /abc settings opens Advanced mode directly to Settings.
+- Upgrade from v1.15: module states and all existing data/settings remain intact; new startup defaults are Last selected tab and launcher placement migrates to Inside.
+
+
+MODULES 1.0 - 1.15.000
+- Upgrade from v1.14 with existing SavedVariables: all previously available optional tabs should begin Loaded; no profile/folder/history/filter/column/protection/theme/window/dependency settings should reset.
+- Fresh SavedVariables test: Profiles/Folders/Dependencies start Loaded; Load Metadata/Diagnostics Disabled; Import/Performance/Troubleshooting Unloaded.
+- Advanced -> Modules: switch a Loaded module to Disabled. It should become inactive immediately without /reload and its tab should open the Disabled status panel. Re-enable it and verify the real panel becomes usable immediately.
+- Switch a Loaded or Disabled module to Unloaded. The Modules row should show a reload-pending transition; the current-session behavior must not pretend it unloaded before /reload.
+- After /reload, an Unloaded module tab must remain visible but greyed out. Hover it: tooltip must explain that it is unloaded and must be re-enabled plus /reload to use it.
+- From an Unloaded tab status panel, choose Set Loaded + Reload; verify the setting becomes pending, then reload and confirm the module is active.
+- Set an Unloaded module to Disabled instead; reload and verify it is resident-disabled and can then be enabled immediately.
+- Apply Recommended Defaults on an upgraded install and confirm the expected Loaded/Disabled/Unloaded states; use Set All Loaded to reverse them.
+- Performance: enable Live, then Disable Performance; live OnUpdate polling must stop immediately.
+- Troubleshooting: while a troubleshooting session is active, attempting to Disable or Unload Troubleshooting must be rejected.
+- Troubleshooting: set a pending Unloaded state but do not reload; attempting to Start Test must be rejected until the configured state is returned to Loaded.
+- Load Metadata Disabled/Unloaded: normal Registry refresh should not build loadMetadata tables for every addon. Re-enable Load Metadata and verify metadata is populated and the panel works.
+- Diagnostics Disabled/Unloaded: Advanced -> Modules -> Folder Date Export must still open Raw Data / Windows PowerShell / Linux Shell output.
+- Resize the window at minimum width: all Advanced tabs including Modules and About must remain inside the frame.
+- Dependency tree: hover installed dependency rows and verify private tooltips work without the v1.14 missing-helper Lua error.
+- /abc modules should open Advanced mode directly on Modules.
+
+
+DEPENDENCIES 2.0 / FILTER TOGGLE - 1.14.000
+- Filter menu: select two filters, then click one selected filter again. Only that filter must turn off; the other must remain selected.
+- Filter menu should stay open after toggling a filter or switching Match All / Match Any, and its checkmarks should refresh immediately.
+- Advanced -> Dependencies: select an addon with dependencies. Required Dependencies / Optional Dependencies / Required By sections must render without text overflow or Lua errors.
+- Expand a [+] required node and a [+] Required By node; nested rows should appear with indentation. Collapse them again, then test Expand All / Collapse All.
+- Missing dependencies should show Missing and must not be clickable as installed addons.
+- Right-click an installed tree row to inspect it; leaf left-click should also inspect.
+- Dependent Disable Policy = Warn + Ask: disabling an addon with enabled recursive dependents must explain total/direct/indirect impact and require Disable Anyway before staging only the requested addons.
+- Policy = Include Dependents: recursive enabled dependents should join the pending disable batch automatically. If an impacted dependent is protected, the operation should be blocked instead.
+- Policy = Block: the requested disable should stage nothing while enabled dependents remain.
+- Test the same policy through Disable Selected, Disable Folder, and Disable Profile Addons.
+- Disable All with a protected addon that has required dependencies: the protected addon and its required dependencies must stay enabled.
+- /reload: dependent-disable policy must persist; existing profiles/folders/history/filter stack/columns/protection/theme/window geometry must remain intact after schema 13 -> 14.
+
+
+STARTUP / PROFILE SORT HOTFIX - 1.13.001
+- With existing v1.13.000 SavedVariables, /reload and open Addon Browser Center. The addon must open without a Profiles.lua table.sort error.
+- Profiles: test Name / Addon Count / Saved / Last Used sorting in both ascending and descending directions.
+- Profiles: search while each sort mode is active.
+- Folders: test Name / Count / Installed / Enabled sorting in both directions.
+- Confirm Filter Combinations 2.0 still persists across /reload and Match All / Match Any still work.
+- Schema remains 13; profiles/folders/history/columns/protection/settings must not be reset.
+
+
+FILTER COMBINATIONS 2.0 - 1.13.001
+- Upgrade an existing v1.12.x SavedVariables file with one old Filter selected. The same filter should remain active after upgrade as a one-item filter stack; column visibility/order/widths, profiles, folders and history must remain unchanged.
+- Left-click Filter. Select Enabled + Load-on-Demand with Match All: only addons satisfying both should remain.
+- Switch the same pair to Match Any: addons satisfying either should remain.
+- Select Enabled + Disabled with Match All: zero rows is intentional. Switch to Match Any: all installed addons should pass that pair.
+- Combine history filters (New/Updated/Returned This Session or Updated in Last 30 Days) with state filters and a separate virtual Folder.
+- Clear All Filters returns to the unfiltered view without changing Folder/search/sort/group settings.
+- Right-click Filter repeatedly: it should still cycle exactly one filter at a time for quick legacy-style use.
+- With multiple filters active, the toolbar should show the active count plus All/Any mode.
+
+PRESERVATION / REGRESSION FOR 1.13.001
+- Advanced tab labels should read: Addons, Profiles, Import, Folders, Dependencies, Load Metadata, Performance, Troubleshooting, Diagnostics, About.
+- Resize the window rapidly with a large addon list; list/profile/folder/performance data should not rebuild every drag tick and FPS should remain responsive.
+- Questie or another global GameTooltip hook must not append unrelated lines to Addon Browser Center informational tooltips.
+- Load Metadata must open and inspect loading metadata without UIPanelScrollFrameTemplate resize errors.
+- Profiles search/sort/notes/dependency preference and Folder search/sort/bulk actions should remain functional.
+- Diagnostics -> Folder Date Export must still offer Raw Data, Windows PowerShell and Linux Shell; Raw Data is the default.
+- Presence history columns/filters and Reset Presence History must remain intact.
+
+
+MIGRATION / IMPORT - 1.07.000
+- Advanced mode should show Import immediately after Profiles. Basic mode must hide it.
+- With ACP absent: Import page says ACP was not detected and does not show an Import button.
+- With ACP installed but disabled / ACP_Data unavailable: verify Enable ACP + Reload appears, confirmation explains why, and the reload makes ACP_Data readable when ACP loads.
+- With ACP_Data loaded: compare the listed sets against ACP's persisted numeric/class/custom sets. Do not expect ACP's runtime Default set; ACP 3.3.0 does not store it in ACP_Data.
+- Toggle several set rows, Select All, Select None; only checked rows should import.
+- Test Account and Character destination scopes.
+- Test Keep Both against an existing same-name ABC profile: existing profile must remain and imported profile must receive a unique ACP suffix.
+- Test Skip Existing: same-name ABC profile must remain untouched and conflict must be reported as skipped.
+- On disposable data, test Replace Existing: confirmation must mention replacement and the source set must replace only the conflicting profile.
+- Import an ACP set referencing a currently missing addon: the internal addon name must remain in the ABC profile and appear as Not installed in profile details.
+- Toggle Protected: Import / Ignore and verify ACP protected-addon choices are copied only when enabled.
+- After import, select the profile in Profiles and verify Imported from: ACP, source set, and imported timestamp are shown.
+- Reopen Import and verify recent import history is shown. Re-running import must obey the chosen conflict policy instead of silently overwriting.
+- Confirm ACP_Data itself is unchanged by the import.
+- Upgrade from schema 6 to 7 must preserve profiles, folders, history, themes, troubleshooting sessions, First Seen data and protections.
+
+
+HOTFIX 1.06.001 - THEME PICKER / TROUBLESHOOTING WIZARD
+- Open the theme picker and click every one of the 10 themes directly, especially Classic Parchment, Classic Silver, Modern Cloud, and Modern Mint.
+- Verify the active theme is marked, accent swatches render, the picker stays inside the screen, and clicking outside closes it.
+- Start Troubleshooting from each source type and confirm Step 1 explains what will happen before any reload.
+- After reload, confirm Step 2 asks whether the original problem happened and that YES/NO wording is understandable without knowing the internal algorithm.
+- Use Reload & Test Again, then Restore Original Setup. Verify the pre-test addon state returns exactly.
+- Finish a one-suspect session and verify Restore, Keep Suspect Off behaves correctly.
+
+
+1. ACCESS / REGRESSION
+- /abc, /addonbrowsercenter, and the ESC/Game Menu launcher open the standalone window.
+- Upgrade from 1.03 keeps profiles, folders, protection, theme, window size/position, and First-Seen history.
+
+2. EXPLORER-STYLE COLUMNS / 1.04.001 HOTFIX
+- In Advanced mode, verify no header or row text crosses the list scrollbar into the inspector.
+- Resize the window repeatedly in Basic and Advanced modes; columns must recalculate immediately.
+- Left-click State, Addon, Author, Version, Folder, First Seen, and Status headers to sort; repeat to reverse.
+- Right-click every header and verify the Columns menu opens.
+- Hide State, Status, Author, Version and Folder, leaving only Addon + First Seen; reload and verify the choice persists.
+- Re-enable columns one by one. At narrow widths, auto-hidden columns must return after widening the window.
+- Try hiding all columns: Addon Browser Center must refuse to hide the final remaining column.
+- Sort dropdown stays synchronized with header sorting even when the sorted column itself is hidden.
+- Advanced inspector body text must remain above Protect / Refresh Memory instead of drawing through them.
+
+3. FILTER / SORT / GROUP / FOLDERS
+- Main Filter contains state/problem choices only; no virtual folders appear there.
+- Folders button appears after Group and offers All, No Folder, and created folders.
+- Left-click opens each dropdown; right-click cycles.
+- Combine e.g. Filter: Enabled + Folders: <name> and verify both constraints apply.
+- Folders tab appears before Dependencies in Advanced mode.
+
+4. FIRST-SEEN DATES
+- First Seen column displays a YYYY-MM-DD date when enough width is available.
+- Inspector uses "First-seen source: initial Addon Browser Center scan" rather than "Presence note".
+- Sort First Seen oldest/newest.
+- Diagnostics -> Reset First-Seen Dates asks for confirmation and does NOT delete profiles/folders.
+- After resetting dates, current addons form a new baseline dated now.
+
+5. DATABASE RESET
+- Diagnostics -> Reset Database gives a strong warning mentioning profiles, folders, protection, dates and UI settings.
+- Only test on disposable data: confirming should clear Addon Browser Center SavedVariables and reload the UI.
+
+6. PROFILES
+- Save/select a profile, then inspect comparison counts: Already matches / Would enable / Would disable / Not installed.
+- Duplicate creates a separate copy.
+- Copy Scope copies Account -> Character or Character -> Account without overwriting an existing same-name profile.
+- Rename/Delete/Use Profile/Add Profile/Disable Profile Addons still work.
+
+7. FOLDERS / DEPENDENCIES / MULTI-SELECT REGRESSION
+- Create/rename/delete folders; add/remove a Ctrl/Shift multi-selection.
+- Folder search/group/sort still work.
+- Dependency Inspector still resolves required/optional/missing/reverse dependencies.
+- Rapid scrolling, sorting and changing folder selection must not move selection highlights to the wrong addons.
+
+8. PERFORMANCE
+- Hammer mouse-wheel and scrollbar with 400+ addons.
+- Click headers repeatedly while scrolled.
+- No permanent background OnUpdate should appear while the window is idle/closed.
+
+9. PERFORMANCE / CPU PROFILING (1.05.000)
+- Advanced mode shows Performance between Dependencies and Diagnostics.
+- With CPU profiling OFF, Refresh Now updates Memory / Memory % and CPU columns clearly show Off / -.
+- Click Addon / Memory / Memory % headers repeatedly and confirm ascending/descending sorting.
+- Click a Performance row: it should select that addon and return to the Addons tab.
+- Enable optional Memory and CPU columns from the Addons-list header chooser; resize Basic/Advanced modes and verify responsive auto-hiding still works.
+- CPU Profiling: Off must ask for confirmation, warn about overhead, set scriptProfile, then reload.
+- After reload with scriptProfile ON, leave the client running briefly, open Performance, and verify CPU ms/s / CPU % become non-zero for active addons.
+- Reset CPU Sample should zero/restart Addon Browser Center's local sample without changing profiles/folders/addon states.
+- CPU Profiling: On -> disable should also ask for confirmation and reload.
+- Live: On refreshes roughly every 2 seconds; switching to another tab must stop the Performance OnUpdate. Returning to Performance resumes only if Live is still on.
+- Close the whole window while Live is on, wait, reopen: there must be no evidence of background refresh work while hidden.
+- Diagnostics should report CPU API availability, scriptProfile state, sample rate and sample duration.
+
+10. PERFORMANCE REGRESSION / LARGE LIST
+- With 400+ addons, rapidly scroll the Addons list while Memory/CPU columns are enabled.
+- Performance list scrollbar and mouse wheel must stay responsive.
+- Live refresh must not move the selected addon, corrupt pending changes, or reset addon-list filters/sorting.
+- CPU profiling numbers are troubleshooting guidance only; compare relative usage rather than treating them as exact blame.
+
+Report Lua errors with the exact clicks immediately before the error plus a screenshot for visual issues.
+
+10. TROUBLESHOOTING / FAULT FINDER (1.06.001)
+- Open Advanced -> Troubleshoot and test each source: All Enabled, Current Selection, Current Search/View, Selected Folder, Selected Profile.
+- Start with at least four enabled unprotected candidates. Verify roughly half are disabled and the UI reloads.
+- After reload, verify Addon Browser Center automatically opens Advanced -> Troubleshoot and asks whether the problem still happens.
+- Answer Yes and No in separate test sessions; verify the candidate count narrows and reloads continue until one suspect remains.
+- Verify protected addons and Addon Browser Center are never disabled by the wizard.
+- Test Repeat This Test.
+- Test Restore Original and verify the exact pre-session enabled state returns after reload.
+- With one suspect, test Keep Suspect Disabled and verify the original setup returns except that suspect.
+- Interrupt a session by logging out/reloading and verify session recovery.
+- Verify starting is rejected while normal pending addon changes exist.
+
+11. THEME DROPDOWN / LIGHT THEMES (1.06.001)
+- Click the title-bar theme button; verify one dropdown grouped Classic Dark, Classic Light, Modern Dark, Modern Light.
+- Select every theme directly without cycling.
+- Specifically inspect Classic Parchment, Classic Silver, Modern Cloud and Modern Mint for readable text, row contrast, selected rows, buttons, edit boxes, headers, tooltips and popup menus.
+- Resize the window and switch Basic/Advanced while each light theme is active.
+
+12. TITAN PANEL (OPTIONAL)
+- With Titan Panel absent, verify Addon Browser Center loads normally with no dependency error.
+- With Titan Panel 3.3.5 installed, verify an Addon Browser Center icon using INV_Gizmo_02 is available in Titan.
+- Left-click the Titan icon and verify Addon Browser Center toggles.
+- Verify Titan's normal right-click/menu behavior remains available.
+
+13. ABOUT TAB
+- Advanced tabs should place About after Diagnostics.
+- Verify About shows v1.07.000, WotLK 3.3.5a / Interface 30300, Sinus_Iridum, slash commands, standalone policy and Titan detection state.
+

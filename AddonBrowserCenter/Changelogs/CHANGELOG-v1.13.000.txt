@@ -1,0 +1,6 @@
+AddonBrowserCenter v1.13.000
+
+- Added Filter Combinations 2.0 to the main Addons explorer.
+- Added Match All and Match Any modes.
+- Added Clear All Filters and compact toolbar labels showing active filter count and
+  match mode.

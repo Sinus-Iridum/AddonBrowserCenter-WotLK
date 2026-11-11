@@ -1,0 +1,160 @@
+AddonBrowserCenter for WoW 3.3.5a
+Maintainer: Sinus_Iridum
+GitHub profile: https://github.com/Sinus-Iridum
+Project page: https://github.com/Sinus-Iridum/AddonBrowserCenter-WotLK
+
+v1.16.001
+- Added the full release history and the missing per-version changelogs.
+- Updated the release version and maintainer links.
+
+v1.16.000
+- Added a Settings tab for the advanced launcher and separate Basic and Advanced
+  startup settings.
+
+v1.15.000
+- Added Modules 1.0 with three persistent states: Loaded, Disabled, and Unloaded.
+- Added /abc modules to open the module manager directly.
+- Fixed a latent v1.14 dependency-tree hover regression: private-tooltip helper
+  methods were referenced by dependency rows but were not defined.
+
+v1.14.000
+- Added Dependencies 2.0 with an expandable, scrollable relationship tree for Required
+  Dependencies, Optional Dependencies, and recursively Required By addons.
+- Added persistent Dependent Disable Policy choices: Warn + Ask (safe default),
+  Include Dependents, or Block.
+- Fixed Filter Combinations 2.0 so clicking an already-active filter removes only that
+  filter instead of forcing Clear All Filters.
+
+v1.13.001
+- Fixed the same invalid ascending comparator pattern in Folders 2.0 before it could
+  trigger an equivalent crash.
+- Profile listing now safely ignores malformed/non-table legacy SavedVariables entries
+  instead of allowing them to break the Profiles page or addon startup.
+- No schema change; schema remains 13.
+
+v1.13.000
+- Added Filter Combinations 2.0 to the main Addons explorer.
+- Added Match All and Match Any modes.
+- Added Clear All Filters and compact toolbar labels showing active filter count and
+  match mode.
+
+v1.12.004
+- Expanded Folder Date Export to Raw Data, Windows PowerShell, and Linux Shell output
+  modes.
+- Raw Data is platform-neutral.
+- Executable modes remain preview-first and write backups before applying timestamp
+  changes.
+
+v1.12.003
+- Moved Folder Date Export generation into Core.lua so it no longer depends on a
+  secondary exporter module loading.
+
+v1.12.002
+- Fixed the WotLK multiline export viewer so generated text is visible and copyable.
+
+v1.12.001
+- Added Windows date export from Addon Browser Center observed history with preview,
+  exact-folder matching and CSV backup safeguards.
+
+v1.12.000
+- Added History / Presence Tracking 2.0: First/Last Seen, session counts, observed
+  version changes, missing/returned tracking, session flags, history
+  filters/sorts/columns, History Explorer preset and compact diagnostics.
+- Reset First-Seen Dates became Reset Presence History while retaining all non-history
+  configuration.
+
+v1.11.001
+- Isolated Addon Browser Center informational tooltips from the global GameTooltip
+  instance to prevent other addons such as Questie from appending unrelated content.
+
+v1.11.000
+- Added Explorer / Columns 2.0: persistent order and widths, right-click
+  move/resize/hide controls, layout presets, and metadata/relationship/protection
+  columns.
+
+v1.10.000
+- Added Organization 2.0: natural sorting, Expand/Collapse All, folder
+  search/sort/bulk actions, Save as Profile and X-Category folder import.
+- Fixed resize performance by doing geometry-only work while dragging and one
+  consolidated refresh after release.
+
+v1.09.000
+- Added Profiles 2.0 with search/sort, notes, dependency preference, saved/last-used
+  metadata and full Advanced tab names.
+- Replaced old-client-problematic scroll templates in metadata details with custom
+  scrolling.
+
+v1.08.001
+- Added safe Load Metadata startup fallback so a missing/degraded inspector module
+  cannot stop Addon Browser Center from loading.
+
+v1.08.000
+- Added Advanced Load Metadata inspector for LoadOnDemand, LoadWith, LoadManagers and
+  X-LoadOn metadata.
+
+v1.07.000
+- Added Advanced -> Import immediately after Profiles.
+- Added the first migration importer: ACP 3.3.x saved addon sets from
+  ACP_Data.AddonSet.
+- Added conflict policies: Keep Both (safe default), Skip Existing, or Replace
+  Existing with confirmation.
+
+v1.06.001
+- Replaced the generic theme dropdown with a dedicated Addon Browser Center theme
+  picker.
+- Fixed theme choices that could become difficult or impossible to click in the
+  previous generic menu.
+- Theme picker now presents Classic and Modern families side-by-side, with clear
+  Dark/Light sections, direct-click theme choices, active markers, accent swatches,
+  screen clamping, and click-outside closing.
+
+v1.06.000
+- Added Advanced Troubleshooting with a persistent binary addon fault-isolation
+  wizard.
+- Added troubleshooting candidate sources: All Enabled, Current Selection, Current
+  Search/View, Selected Folder, and Selected Profile.
+- Added Restore Original and Keep Suspect Disabled finish paths plus recent
+  troubleshooting session summaries.
+
+v1.05.000
+- Added a dedicated Advanced Performance tab for loaded-addon memory and CPU
+  comparison.
+- Added sortable Performance columns for Addon, Memory, Memory %, CPU ms/s, and CPU %.
+- Added explicit CPU profiling enable/disable controls using WoW's scriptProfile CVar;
+  both directions require confirmation and reload the UI.
+
+v1.04.001
+- Fixed Advanced-mode addon-list columns overflowing into the right-side inspector
+  after the list pane shrinks.
+- Added persistent Explorer-style column visibility preferences for State, Addon,
+  Author, Version, Folder, First Seen, and Status.
+- Improved Advanced inspector clipping so detail text stays above its bottom action
+  buttons.
+
+v1.04.000
+- Added Windows-Explorer-style clickable addon-list column headers.
+- Added responsive list columns for Addon, Author, Version, Virtual Folder, First
+  Seen, and Status, while keeping State at the left.
+- Added Version and Status sort keys.
+
+v1.03.000
+- Removed "Stage" terminology from the user-facing interface; actions now create
+  clearly named.
+- Added SavedVariables-based addon presence history beginning with 1.03.000.
+- Added First Seen by Addon Browser Center sorting with Oldest first / Newest first
+  order.
+
+v1.02.000
+- Added Windows-style multi-selection: click, Ctrl-click, Shift-click,
+  Ctrl+Shift-click.
+- Added bulk enable/disable and Protect/Unprotect actions for selections.
+- Added clearer state/status information and dependency-disable warnings.
+
+v1.01.000
+- Added /abc short command while keeping /addonbrowsercenter.
+- Added standalone ESC/Game Menu launcher.
+- Added internal Game Menu offset storage groundwork.
+
+v1.00.000
+- Initial standalone foundation for WotLK 3.3.5a.
+

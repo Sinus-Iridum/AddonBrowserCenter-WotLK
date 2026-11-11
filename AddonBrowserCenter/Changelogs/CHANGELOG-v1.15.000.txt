@@ -1,0 +1,6 @@
+AddonBrowserCenter v1.15.000
+
+- Added Modules 1.0 with three persistent states: Loaded, Disabled, and Unloaded.
+- Added /abc modules to open the module manager directly.
+- Fixed a latent v1.14 dependency-tree hover regression: private-tooltip helper
+  methods were referenced by dependency rows but were not defined.

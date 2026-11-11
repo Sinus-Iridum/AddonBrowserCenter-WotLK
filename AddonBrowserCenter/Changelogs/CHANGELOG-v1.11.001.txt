@@ -1,0 +1,4 @@
+AddonBrowserCenter v1.11.001
+
+- Isolated Addon Browser Center informational tooltips from the global GameTooltip
+  instance to prevent other addons such as Questie from appending unrelated content.

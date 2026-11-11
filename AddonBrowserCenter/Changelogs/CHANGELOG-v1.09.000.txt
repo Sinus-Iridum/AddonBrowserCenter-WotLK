@@ -1,0 +1,6 @@
+AddonBrowserCenter v1.09.000
+
+- Added Profiles 2.0 with search/sort, notes, dependency preference, saved/last-used
+  metadata and full Advanced tab names.
+- Replaced old-client-problematic scroll templates in metadata details with custom
+  scrolling.

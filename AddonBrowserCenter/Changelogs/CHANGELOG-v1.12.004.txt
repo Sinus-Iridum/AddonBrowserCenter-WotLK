@@ -1,0 +1,7 @@
+AddonBrowserCenter v1.12.004
+
+- Expanded Folder Date Export to Raw Data, Windows PowerShell, and Linux Shell output
+  modes.
+- Raw Data is platform-neutral.
+- Executable modes remain preview-first and write backups before applying timestamp
+  changes.

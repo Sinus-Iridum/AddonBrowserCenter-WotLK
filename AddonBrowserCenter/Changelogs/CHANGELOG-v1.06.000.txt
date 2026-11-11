@@ -1,0 +1,8 @@
+AddonBrowserCenter v1.06.000
+
+- Added Advanced Troubleshooting with a persistent binary addon fault-isolation
+  wizard.
+- Added troubleshooting candidate sources: All Enabled, Current Selection, Current
+  Search/View, Selected Folder, and Selected Profile.
+- Added Restore Original and Keep Suspect Disabled finish paths plus recent
+  troubleshooting session summaries.

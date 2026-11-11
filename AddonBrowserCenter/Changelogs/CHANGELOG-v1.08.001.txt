@@ -1,0 +1,4 @@
+AddonBrowserCenter v1.08.001
+
+- Added safe Load Metadata startup fallback so a missing/degraded inspector module
+  cannot stop Addon Browser Center from loading.

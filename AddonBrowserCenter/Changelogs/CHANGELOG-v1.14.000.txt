@@ -1,0 +1,8 @@
+AddonBrowserCenter v1.14.000
+
+- Added Dependencies 2.0 with an expandable, scrollable relationship tree for Required
+  Dependencies, Optional Dependencies, and recursively Required By addons.
+- Added persistent Dependent Disable Policy choices: Warn + Ask (safe default),
+  Include Dependents, or Block.
+- Fixed Filter Combinations 2.0 so clicking an already-active filter removes only that
+  filter instead of forcing Clear All Filters.

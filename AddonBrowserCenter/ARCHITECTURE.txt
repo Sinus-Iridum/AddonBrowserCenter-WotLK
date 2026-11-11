@@ -1,0 +1,221 @@
+Addon Browser Center
+Architecture Blueprint - 1.16.000
+
+TARGET
+------
+World of Warcraft WotLK 3.3.5a / Interface 30300.
+
+NON-NEGOTIABLE RULES
+--------------------
+1. Standalone frame hierarchy; no Blizzard Interface Options dependency.
+2. No required Ace3, LibStub, SharedMedia, or another addon framework.
+3. Basic and Advanced modes share one state/registry/profile backend.
+4. Addon state changes are represented as pending desired state before Apply.
+5. The manager protects itself from destructive bulk operations.
+6. Expensive work is user-driven or event-driven rather than permanent polling.
+7. Saved-data migrations are non-destructive.
+
+MODULES
+-------
+Core.lua
+  bootstrap, slash commands, utility helpers, version/schema constants.
+
+Modules.lua
+  three-state module registry, runtime/configured state separation, recommended defaults, reload boundaries.
+
+Database.lua
+  SavedVariables defaults, schema migration, protection flags, profile scopes, presence/version history, combined-filter persistence.
+
+LoadMetadata.lua
+  optional extended loading-metadata cache used only while the Load Metadata module is Loaded.
+
+Registry.lua
+  current installed-addon scan, metadata cache, required/optional dependency metadata, memory,
+  opt-in CPU sampling, reverse dependency queries, recursive dependency helpers, first-seen-history update.
+
+State.lua
+  baseline vs desired addon state, pending-change count, recursive enable behavior, Apply/Revert,
+  Load-on-Demand Load Now support.
+
+Profiles.lua
+  account/character profile persistence and pending profile operations.
+
+Migration.lua
+  read-only migration/import adapters; v1.07 starts with ACP_Data.AddonSet, preview/conflict handling,
+  protected-addon migration and bounded import history.
+
+Folders.lua
+  virtual organizational folders. These never modify Interface\\AddOns on disk.
+
+Themes.lua
+  all 10 central theme definitions.
+
+UI.lua
+  standalone frames, recycled addon rows, popup menus, Basic/Advanced pages, lazy optional-panel construction,
+  Modules manager/gate panels, Dependency Inspector, virtual Folders, Performance profiler, Troubleshooting,
+  diagnostics, About, launcher and interaction behavior.
+
+Titan.lua
+  optional Titan Panel icon launcher. Titan is not required; registration occurs only when Titan is present.
+
+FIRST-SEEN HISTORY
+------------------
+The WoW addon sandbox has no filesystem stat API and no trustworthy install-date API. Starting with
+schema 2 / version 1.03.000, Addon Browser Center stores its own firstSeen/lastSeen/present fields in
+SavedVariables. Existing addons at first migration are explicitly marked as the baseline scan.
+
+VIRTUAL FOLDERS
+---------------
+Folders are organization metadata inside Addon Browser Center. One addon may belong to multiple
+folders. The Addons view can search/sort/group using this metadata, while a dedicated Folders selector combines folder selection with the main state/problem Filter. Folder membership is kept
+when the physical addon disappears so a removed addon can still be recognized by saved profiles and
+folders if it returns later.
+
+DROPDOWN INTERACTION
+--------------------
+Filter / Sort / Group are custom Addon Browser Center popup menus rather than forced cycling:
+- Left click opens choices.
+- Right click cycles.
+- Sort direction is a choice inside the Sort popup.
+This keeps the GUI independent from external dropdown libraries.
+
+PERFORMANCE
+-----------
+The addon list renders a bounded pool of rows. Search/filter/sort/group operate on cached Registry
+records. There is no permanent UI-wide OnUpdate. The scrollbar uses OnUpdate only while its thumb is
+actively dragged.
+
+
+SCHEMA 4 / 1.04.001
+---------------------
+Folder selection remains separate from the main state/problem filter. Schema 4 adds persistent
+config.columns preferences non-destructively; existing databases receive the default all-columns-visible
+set through the normal defaults merge. Diagnostics can still reset First-Seen history or the entire
+database with explicit confirmation.
+
+LIST COLUMNS
+------------
+Column headers are native Addon Browser Center buttons and directly control sorting. Right-clicking any
+header opens a column chooser. Visibility preferences are stored separately from responsive layout state.
+The row pool contains reusable fields for State, Addon, Author, Version, Virtual Folder, First Seen,
+and Status. LayoutAddonColumns measures the actual addon-list pane width (including Advanced mode),
+fits enabled columns to minimum/preferred widths, and temporarily auto-hides lower-priority columns only
+when they cannot fit. Temporary auto-hiding never changes the user's saved column choices.
+
+SCHEMA 5 / 1.05.000
+---------------------
+Schema 5 adds config.performance sort preferences and default-hidden Memory / CPU main-list columns.
+The scriptProfile CVar is intentionally NOT stored or auto-enabled by the Addon Browser Center database.
+CPU profiling is a WoW-wide runtime setting and only changes after explicit confirmation + reload.
+
+CPU PERFORMANCE SAMPLING
+------------------------
+When scriptProfile is enabled, Registry keeps a local raw-CPU baseline keyed by addon folder and reports
+delta milliseconds divided by elapsed sample time (ms/s). Reset CPU Sample replaces only this local
+baseline; it does not call the global ResetCPUUsage API and therefore does not erase another profiler's
+measurements. CPU percentages are relative shares of the measured addon CPU rate.
+
+LIVE PERFORMANCE REFRESH
+------------------------
+There is still no permanent background polling loop. Performance Live mode attaches OnUpdate only to the
+Performance panel, only while the user has explicitly enabled Live and that panel is visible. Leaving the
+tab removes the handler. The refresh interval is approximately 2 seconds.
+
+SCHEMA 6 / 1.06.000
+---------------------
+Schema 6 adds persistent troubleshooting state and a bounded recent-session history. Active sessions are
+kept in SavedVariables before every reload, allowing the Yes/No binary-isolation workflow to resume after
+the client reloads. Existing settings, profiles, folders, First-Seen history and performance preferences
+are retained through the normal non-destructive defaults merge.
+
+SCHEMA 7 / 1.07.000
+---------------------
+Schema 7 adds import preferences and a bounded migration history through the normal non-destructive defaults
+merge. No source addon SavedVariables are copied into or rewritten on disk; only selected data is converted
+into Addon Browser Center's own profile/protection structures after explicit confirmation.
+
+ACP IMPORT BOUNDARY
+-------------------
+ACP 3.3.0 persists named/numbered/class sets under ACP_Data.AddonSet. Addon Browser Center imports those
+arrays by internal addon folder name. ACP's Default set is constructed at runtime from loaded addons and is
+not persisted in ACP_Data, so the importer explicitly does not invent or reconstruct it. If ACP_Data is not
+loaded, the UI can enable ACP and reload once because the WoW sandbox cannot read another addon's WTF file
+directly.
+
+TROUBLESHOOTING STATE MACHINE
+-----------------------------
+A session snapshots every installed addon's enabled state before testing. Candidate lists contain only
+currently enabled, installed, unprotected addons and never include Addon Browser Center itself. Each round
+restores the original snapshot, disables roughly half of the remaining candidates, applies the changes,
+and reloads. If the symptom still happens, the enabled half remains as candidates; if it stops, the disabled
+half remains. Once one candidate remains, the UI presents it as the likely suspect and offers either a full
+restore or a restore that keeps that suspect disabled.
+
+TITAN PANEL INTEGRATION
+-----------------------
+Titan is declared only as OptionalDeps. When Titan's API is present, Titan.lua dynamically registers an
+icon-only plugin with Interface\Icons\INV_Gizmo_02. The Titan template's synchronous default OnLoad is
+suppressed only during the dynamic frame creation, then the original Titan registration function is restored
+and called normally after Addon Browser Center's registry table exists. No Titan code is bundled.
+
+THEME SELECTION
+---------------
+Theme choice uses Addon Browser Center's dedicated theme picker and groups the ten themes by family
+and tone. The four light-theme token sets were revised rather than special-casing individual widgets, so
+all frames continue to consume the same centralized theme API.
+
+
+MIGRATION / IMPORT
+------------------
+- Importers are read-only toward source addon SavedVariables.
+- UI previews source sets before any Addon Browser Center profile is created.
+- Missing addon names are preserved rather than discarded.
+- Name conflicts never overwrite silently.
+- Source-specific limitations are disclosed instead of guessed around.
+- Import history lives in Addon Browser CenterDB and does not modify the source manager.
+
+SCHEMA 16 / 1.16.000
+--------------------
+Schema 16 retains all previous migrations and adds startupTabs, lastTabs, and extended gameMenu placement preferences. Upgrade is non-destructive: module states, filter stacks, profiles, virtual folders, presence history, protection choices, dependency-disable policy, columns, theme and window state remain untouched.
+
+FILTER COMBINATIONS
+-------------------
+The main addon view evaluates search, combined state/history filters, and the independent virtual-folder filter as separate constraints. Match All requires every selected filter to pass; Match Any requires at least one. An empty filter stack means All. Contradictory choices such as Enabled + Disabled intentionally produce no rows in Match All mode rather than being silently rewritten.
+
+RESIZE SAFETY
+-------------
+During active window resizing, OnSizeChanged stores geometry and schedules work but does not rebuild addon/profile/folder/metadata/performance datasets each mouse tick. Releasing the resize grip performs one consolidated refresh.
+
+FOLDER DATE EXPORT
+------------------
+The built-in Core service emits platform-neutral raw tab-separated data, preview-first Windows PowerShell for CreationTime, or preview-first Linux Bash for directory mtime. WoW itself never touches the host filesystem.
+
+DEPENDENCIES 2.0
+----------------
+The Dependencies page flattens required, optional, and reverse-dependency relationships into a bounded row pool. Required and reverse branches are recursively expandable with path-based cycle guards; the UI stores expansion state only for the current session. Missing required nodes remain visible as non-interactive leaves.
+
+Disable impact analysis is separate from State:Set. UI disable entry points collect recursively enabled dependents and apply config.dependentDisablePolicy: warn requires explicit confirmation, include adds recursive dependents to the pending disable batch, and block refuses the operation. Include refuses to break a protected dependent. Disable All additionally re-enables required dependencies of protected addons.
+
+FILTER TOGGLE UX
+-----------------
+Combined-filter toggling uses explicit if/else assignment. The old expression `condition and nil or true` could never produce nil in Lua and therefore could never deselect an active filter. Filter menu items now reopen the menu after each toggle so checkmarks remain current while editing a combination.
+
+MODULE LIFECYCLE / 1.15.000
+-------------------------
+Modules.lua is a Core state manager loaded before Database.lua. Database initialization distinguishes fresh installs from upgrades, writes the appropriate initial module state table, then Modules:Initialize snapshots that configured state into an in-memory runtime state for the current UI session.
+
+Loaded <-> Disabled updates both configured and runtime state immediately. Any transition where either the current runtime state or requested state is Unloaded changes only the persisted configured state; runtime state stays unchanged until /reload. This is what makes Unloaded a true session boundary rather than a cosmetic toggle.
+
+UI panel construction is lazy. At startup ABC creates optional panels only for modules whose runtime state is Loaded. A Disabled module that is enabled later can construct its panel immediately. An Unloaded module never constructs its panel in that session. Tabs themselves are Core and always exist so the layout remains stable; an unavailable tab opens a Core gate panel.
+
+RefreshAll, resize-settle refreshes, and top-level module refresh methods check current runtime module state. Registry load-metadata enrichment is also conditional on the Load Metadata module being Loaded. Automatic memory sampling is skipped when Performance and Diagnostics are inactive and the Explorer Memory column is hidden. Performance live polling is explicitly stopped when Performance becomes Disabled.
+
+Core features that cannot be unloaded are the Addons explorer, Modules manager, About, dependency-disable safety, presence/history storage, and Folder Date Export. The dependency inspector UI is optional, but the safety rules that prevent breaking enabled dependents remain Core.
+
+SETTINGS / TAB MEMORY / LAUNCHER 2.0
+------------------------------------
+Settings is Core and always constructed. config.lastTabs stores Basic and Advanced selections independently. config.startupTabs stores either last or a specific tab key for each mode. Opening ABC normally resolves the configured startup target without overwriting remembered-tab state; explicit commands such as /abc modules or /abc settings may override the opening target.
+
+Startup validation rejects tabs unavailable to the current mode and falls back to Addons when a target module is runtime-Unloaded. Runtime-Disabled module tabs remain valid because their gate can be enabled immediately. Mode switches use that mode's remembered tab rather than its startup preference.
+
+The Game Menu launcher remains one button but changes geometry by placement. Inside inserts below the best available AddOns/Ratings/Macros anchor and allocates 25px of menu height. External Above/Below/Left/Right placements remove that height allocation and restore Logout below the original anchor. Side placements use compact configurable labels; full positions use Addon Browser Center with a smaller font and wider contained button.

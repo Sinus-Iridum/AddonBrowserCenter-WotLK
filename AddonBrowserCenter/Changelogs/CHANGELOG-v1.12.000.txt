@@ -1,0 +1,7 @@
+AddonBrowserCenter v1.12.000
+
+- Added History / Presence Tracking 2.0: First/Last Seen, session counts, observed
+  version changes, missing/returned tracking, session flags, history
+  filters/sorts/columns, History Explorer preset and compact diagnostics.
+- Reset First-Seen Dates became Reset Presence History while retaining all non-history
+  configuration.

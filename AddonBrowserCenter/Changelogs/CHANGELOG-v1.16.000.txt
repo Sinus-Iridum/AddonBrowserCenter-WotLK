@@ -1,0 +1,4 @@
+AddonBrowserCenter v1.16.000
+
+- Added a Settings tab for the advanced launcher and separate Basic and Advanced
+  startup settings.

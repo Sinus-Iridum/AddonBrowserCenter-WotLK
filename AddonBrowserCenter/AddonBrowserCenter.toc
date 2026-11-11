@@ -1,0 +1,26 @@
+## X-GitHub-Repository: https://github.com/Sinus-Iridum/AddonBrowserCenter-WotLK
+## X-GitHub: https://github.com/Sinus-Iridum
+## X-Maintainer: Sinus_Iridum
+## Interface: 30300
+## Title: Addon Browser Center
+## Notes: Standalone addon browser and manager for Wrath of the Lich King 3.3.5a.
+## Author: Sinus_Iridum
+## Version: 1.16.001
+## SavedVariables: AddonBrowserCenterDB
+## X-AddonBrowserCenterBuild: WotLK 3.3.5a v1.16.001
+## X-Category: Interface Enhancements
+## OptionalDeps: Titan
+
+Core.lua
+Modules.lua
+Database.lua
+Themes.lua
+LoadMetadata.lua
+Registry.lua
+State.lua
+Profiles.lua
+Migration.lua
+Folders.lua
+Troubleshooting.lua
+UI.lua
+Titan.lua

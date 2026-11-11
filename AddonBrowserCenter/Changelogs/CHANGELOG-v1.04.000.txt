@@ -1,0 +1,6 @@
+AddonBrowserCenter v1.04.000
+
+- Added Windows-Explorer-style clickable addon-list column headers.
+- Added responsive list columns for Addon, Author, Version, Virtual Folder, First
+  Seen, and Status, while keeping State at the left.
+- Added Version and Status sort keys.

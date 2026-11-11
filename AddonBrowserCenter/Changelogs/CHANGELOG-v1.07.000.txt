@@ -1,0 +1,7 @@
+AddonBrowserCenter v1.07.000
+
+- Added Advanced -> Import immediately after Profiles.
+- Added the first migration importer: ACP 3.3.x saved addon sets from
+  ACP_Data.AddonSet.
+- Added conflict policies: Keep Both (safe default), Skip Existing, or Replace
+  Existing with confirmation.
